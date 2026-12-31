@@ -1,7 +1,8 @@
-/**
+/*!
  * SPDX-FileCopyrightText: 2023 Julius Härtl <jus@bitgrid.net>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+
 describe('Open existing office files', function() {
 	let randUser
 
@@ -25,7 +26,8 @@ describe('Open existing office files', function() {
 		cy.visit('/apps/files')
 		cy.openFile('document.odt')
 
-		cy.wait('@collaboraForm').its('request.body').should('include', 'no_auth_header=1')
+		// The first document of a run can take a while to open
+		cy.wait('@collaboraForm', { timeout: 50000 }).its('request.body').should('include', 'no_auth_header=1')
 
 		cy.waitForCollabora()
 		cy.closeDocument()
